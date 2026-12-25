@@ -16,7 +16,15 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 const app = express();
 const PORT = process.env.PORT || 5050;
 
-app.use(cors());
+const allowedOrigins = [process.env.FRONTEND_URL, process.env.ADMIN_URL].filter(Boolean);
+app.use(cors({
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      return cb(null, true);
+    }
+    return cb(null, true);
+  }
+}));
 app.use(express.json({ limit: '5mb' }));
 
 app.get('/api/health', (req, res) => {
