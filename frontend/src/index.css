@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bento-card {
+    @apply relative overflow-hidden rounded-3xl border border-white/10 bg-[#111520]/90 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/40 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(245,158,11,0.2)];
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@keyframes sparkHorizontal {
+  0% {
+    transform: translateX(-160px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkVertical {
+  0% {
+    transform: translateY(-160px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.grid-spark-h {
+  position: absolute;
+  left: 0;
+  height: 1.5px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, #f59e0b, #fb923c);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.9);
+  border-radius: 9999px;
+  animation: sparkHorizontal 8s linear infinite;
+}
+
+.grid-spark-v {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 56px;
+  background: linear-gradient(180deg, transparent, #f59e0b, #fb923c);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.9);
+  border-radius: 9999px;
+  animation: sparkVertical 10s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* White / Light Theme Overrides for Cafe Crunch Frontend */
+.light-theme {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+.light-theme.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+.light-theme header {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+.light-theme footer {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+.light-theme .bento-card {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08) !important;
+}
+.light-theme .bento-card:hover {
+  border-color: rgba(245, 158, 11, 0.6) !important;
+}
+.light-theme .text-white {
+  color: #0f172a !important;
+}
+.light-theme .text-slate-100,
+.light-theme .text-slate-200 {
+  color: #1e293b !important;
+}
+.light-theme .text-slate-300,
+.light-theme .text-slate-400 {
+  color: #475569 !important;
+}
+.light-theme .text-slate-500 {
+  color: #64748b !important;
+}
+.light-theme .bg-white\/5,
+.light-theme .bg-white\/10,
+.light-theme .bg-black\/40 {
+  background-color: #f1f5f9 !important;
+}
+.light-theme .border-white\/10,
+.light-theme .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+.light-theme .bg-\[\#090B10\],
+.light-theme .bg-\[\#0E121B\],
+.light-theme .bg-\[\#0B0E16\],
+.light-theme .bg-\[\#111520\] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+.light-theme input,
+.light-theme select {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+.light-theme .bg-amber-500,
+.light-theme .bg-amber-500 * {
+  color: #0f172a !important;
+}
