@@ -4,6 +4,15 @@ import { requireAuth } from '../middleware/auth.js';
 
 const router = express.Router();
 
+const toDateKey = (val) => {
+  if (!val) return '';
+  try {
+    return new Date(val).toISOString().slice(0, 10);
+  } catch {
+    return '';
+  }
+};
+
 // Dashboard Overview
 router.get('/dashboard/stats', requireAuth, async (req, res) => {
   try {
@@ -17,7 +26,7 @@ router.get('/dashboard/stats', requireAuth, async (req, res) => {
 
     const completedBills = bills.filter(b => b.status === 'completed');
     const todayStr = new Date().toISOString().slice(0, 10);
-    const todaysBills = completedBills.filter(b => (b.createdAt || '').slice(0, 10) === todayStr);
+    const todaysBills = completedBills.filter(b => toDateKey(b.createdAt) === todayStr);
 
     const todaysSales = todaysBills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
     const totalRevenue = completedBills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
@@ -210,7 +219,7 @@ router.get('/reports', requireAuth, async (req, res) => {
     total: Number(list.reduce((s, b) => s + Number(b.grandTotal || 0), 0).toFixed(2))
   });
 
-  const daily = summarize(bills.filter(b => (b.createdAt || '').slice(0, 10) === todayStr));
+  const daily = summarize(bills.filter(b => toDateKey(b.createdAt) === todayStr));
   const weekly = summarize(bills.filter(b => new Date(b.createdAt) >= weekAgo));
   const monthly = summarize(bills.filter(b => new Date(b.createdAt) >= monthAgo));
 
